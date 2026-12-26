@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>건강을 지키는 방법을 찾아서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--red:#8a0f2e;--deep:#5f0a20;--ink:#241a1c;--soft:#6b5a5e;--rose:#f7e6e8;--gold:#f2b84b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",Batang,serif;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,4vw,42px)}
+p{margin:0 0 1.1em}
+a{color:var(--red)}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+nav{position:sticky;top:0;z-index:2;background:var(--deep)}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 16px;min-height:48px;color:#f3d9de;text-decoration:none;border-bottom:4px solid transparent}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;font-weight:600;border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.top{background:var(--red);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.top p{margin:14px 0 0;font-size:18px;color:#fbe9ec}
+.top figure{margin:0}
+.top svg{display:block;width:100%;height:auto}
+.top figcaption{font-size:14px;color:#f3d0d7;text-align:center;margin-top:8px}
+svg g{stroke:#fff;stroke-width:3.4;stroke-linecap:round;opacity:.2;transition:opacity .6s}
+svg g.on{opacity:1}
+svg g.now{stroke:var(--gold)}
+svg text{font:600 17px "IBM Plex Sans KR",sans-serif;fill:#fff;stroke:none;text-anchor:middle;dominant-baseline:central}
+svg g.now text{fill:var(--gold)}
+svg circle{fill:var(--red);stroke:none}
+.body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 56px;padding-block:clamp(36px,5vw,64px);align-items:start}
+.learn{background:var(--rose);padding:22px 26px;margin:6px 0 0;font:700 20px/1.6 "Gowun Batang",Batang,serif;color:var(--deep)}
+.data h3{font-size:20px;margin-bottom:12px}
+.data figure{margin:0 0 24px}
+.data img{display:block;width:100%;height:auto;border:1px solid #e3cfd3}
+.data figcaption{font-size:15px;line-height:1.65;color:var(--soft);margin-top:10px}
+.slot{border:2px dashed #c99aa5;padding:28px 18px;text-align:center;font-size:15px;color:var(--soft)}
+.photo{margin:0;max-width:360px}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{font-size:15px;line-height:1.65;color:var(--soft);margin-top:10px}
+.wide{grid-column:1/-1;border-top:2px solid var(--red);padding-top:24px}
+.wide figure{margin:0}
+.wide img{padding:14px}
+.when{font-size:15px;border-top:2px solid var(--red);margin:0;padding:14px 0 0;list-style:none}
+.when li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:5px 0}
+.when b{color:var(--red)}
+.ph{display:none}
+sup{line-height:0}
+.next{justify-self:start;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px}
+.next:hover{background:var(--deep)}
+.path{list-style:none;margin:28px 0 0;padding:0}
+.path a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:15px 4px;border-top:1px solid #e3cfd3;color:var(--ink);text-decoration:none}
+.path a:hover{background:var(--rose)}
+.path b{color:var(--red)}
+.goal{font:700 clamp(23px,3vw,31px)/1.55 "Gowun Batang",Batang,serif;color:var(--red)}
+#s-home .goal{font-size:clamp(21px,2.4vw,27px)}
+#s-science .goal{font-size:clamp(20px,2.4vw,28px)}
+.full{grid-template-columns:minmax(0,1fr);gap:32px}
+.full .learn{margin:0}
+.plan{margin:0 0 1.2em}
+.plan dt{font-weight:600;color:var(--red);margin-top:18px}
+.plan dd{margin:4px 0 0}
+.src{font-size:14px;line-height:1.7;color:var(--soft);margin-top:28px}
+.js section[hidden]{display:none}
+footer{background:var(--deep);color:#f3d9de;font-size:15px}
+footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer button{font:inherit;color:#fff;background:none;border:1px solid #d89aa8;padding:9px 16px;min-height:44px;cursor:pointer}
+@media(max-width:760px){
+.top .wrap,.body{grid-template-columns:minmax(0,1fr);gap:28px}
+.top figure{max-width:420px;width:100%;margin:auto}
+.path a{grid-template-columns:minmax(0,1fr);gap:2px}
+nav a{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){svg g{transition:none}}
+@media print{
+nav,.next,footer button{display:none}.ph{display:block;grid-column:1/-1;color:var(--red)}
+.js section[hidden]{display:block}
+section{break-before:page}#s-home{break-before:auto}.body{padding-block:24px;gap:20px}figure{break-inside:avoid}
+.top figure{display:none}
+.wide{break-inside:avoid}.top .wrap{padding-block:24px}.path a{padding-block:6px;grid-template-columns:9.5em minmax(0,1fr)}.when li{padding:2px 0}#s-home .body{gap:12px;padding-block:16px 0}.photo{max-width:none}.photo img{width:200px}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="장 이동"><div class="wrap">
+<a href="#home">홈</a><a href="#tell">1. 알리다</a><a href="#engage">2. 참여를 끌어내다</a><a href="#system">3. 구조를 보다</a><a href="#science">4. 원리를 파고들다</a><a href="#research">5. 연구자로</a>
+</div></nav>
+
+<header class="top"><div class="wrap">
+<div><h1 id="title">건강을 지키는 방법을 찾아서</h1><p id="sub">알리는 사람에서, 연구하는 사람으로</p></div>
+<figure><svg id="mol" viewBox="-52 -162 420 238" role="img" aria-label="장을 넘길 때마다 한 부분씩 이어지는 화학 구조"></svg><figcaption id="cap"></figcaption></figure>
+</div></header>
+
+<main>
+<section id="s-home"><div class="wrap body">
+<div>
+<p class="goal">누군가에게 희망이 된 약의 분자 구조가 한 사람의 발에 새겨졌습니다. 저 또한 누군가의 기적을 만드는 연구자가 되고 싶습니다.</p>
+<p>이 꿈을 갖기 전까지 저는 피켓을 들었고, 고등학생들과 토론했고, 정책을 제안했습니다. 방법은 계속 바뀌었지만 질문은 하나였습니다.<br><strong>사람들의 건강을 지키려면 무엇을 해야 할까?</strong><br>이 포트폴리오는 그 답을 찾아온 기록입니다.</p>
+<ol class="path">
+<li><a href="#tell"><b>1. 알리다</b><span>알리면 바뀔까?</span></a></li>
+<li><a href="#engage"><b>2. 참여를 끌어내다</b><span>어떻게 해야 스스로 움직일까?</span></a></li>
+<li><a href="#system"><b>3. 구조를 보다</b><span>개인의 노력만으로 충분할까?</span></a></li>
+<li><a href="#science"><b>4. 원리를 파고들다</b><span>치료법이 없다면?</span></a></li>
+<li><a href="#research"><b>5. 연구자로</b><span>나는 무엇을 할 것인가?</span></a></li>
+</ol>
+</div>
+<aside class="data"><h3>신채영</h3>
+<p>고려대학교 보건환경융합과학부</p>
+<ul class="when">
+<li><b>2025 여름</b><span>IGreen 잠실야구장 캠페인</span></li>
+<li><b>2025 가을</b><span>UNAI ASPIRE 한서고등학교 MUN 수업</span></li>
+<li><b>2025 가을</b><span>청년 정신건강 정책 제안 포럼</span></li>
+<li><b>2026 겨울</b><span>교우와 함께하는 직무특강(바이오)</span></li>
+<li><b>2026 봄</b><span>U21 Global Citizens</span></li>
+<li><b>2026 봄</b><span>생명과학 학술동아리 SPARK</span></li>
+<li><b>2026 봄</b><span>SK바이오팜 신약개발 세미나</span></li>
+</ul></aside>
+<a class="next" href="#tell">첫 번째 이야기 읽기</a>
+</div></section>
+
+<section id="s-tell"><div class="wrap body full">
+<p class="learn">알리는 것은 시작일 뿐이다.</p>
+<div>
+<p>2025년 여름, 저는 환경기획동아리 IGreen 부원들과 잠실야구장에서 쓰레기를 잘 버리자는 피켓을 들고 돌아다녔습니다.</p>
+<p>하지만 야구장의 쓰레기통은 여전히 일회용 쓰레기로 넘쳤습니다. 문제를 알리는 것과 행동이 바뀌는 것은 다른 일이었습니다.<br>사람들이 스스로 움직이게 하려면 무엇이 더 필요한지 궁금해졌습니다.</p>
+</div>
+<aside class="data wide"><h3>쿠카이브 활동 데이터</h3>
+<figure><a href="data/changemakers.png" target="_blank" rel="noopener"><img src="data/changemakers.png" alt="쿠카이브 사회공헌 프로그램 이수내역: 체인지메이커스 동아리 2건 수료"></a><figcaption>두 건의 체인지메이커스 수료 기록은 각각 IGreen과 UNAI ASPIRE 활동입니다. 그중 IGreen은 제가 처음 택한 방법, '알리기'의 흔적입니다.</figcaption></figure>
+</aside>
+<a class="next" href="#engage">다음 이야기: 어떻게 해야 스스로 움직일까?</a>
+</div></section>
+
+<section id="s-engage"><div class="wrap body full">
+<p class="learn">사람은 설명을 들을 때보다 자기 생각을 말할 때 움직인다.</p>
+<div>
+<p>2025년 11월, UNAI ASPIRE 부원들과 한서고등학교에서 기후 책임을 주제로 모의유엔 수업을 열었습니다. 단방향적인 설명 중심의 수업보다는, 학생들이 직접 참여해 토론하는 방식이 도움이 된다는 취지였습니다.</p>
+<p>막상 제가 맡은 대한민국 팀에는 의욕이 없거나 말하기를 주저하는 학생이 많았습니다. 그래서 기조연설을 준비하는 동안 학생들과 한 명씩 소통하며 의견을 듣고, 그 생각을 모아 대본을 만들었습니다. 발표 때는 각자 원하는 부분을 맡아 모두가 한 번씩 말했습니다.</p>
+<p>처음에 의욕이 없던 한 학생은 점점 적극적으로 참여했고, 수업이 끝난 뒤 지속가능한 발전에 관심이 생겼다고 말해 주었습니다.<br>피켓을 들었을 때는 보지 못한 변화였습니다.</p>
+</div>
+<aside class="data wide"><h3>쿠카이브 활동 데이터</h3>
+<figure><a href="data/changemakers.png" target="_blank" rel="noopener"><img src="data/changemakers.png" alt="쿠카이브 사회공헌 프로그램 이수내역: 체인지메이커스 동아리 2건 수료"></a><figcaption>UNAI ASPIRE에서는 질문하고 경청하는 방법을 배웠습니다.</figcaption></figure>
+</aside>
+<a class="next" href="#system">다음 이야기: 개인의 노력만으로 충분할까?</a>
+</div></section>
+
+<section id="s-system"><div class="wrap body full">
+<p class="learn">큰 문제에는 좋은 제도와, 함께 답을 찾는 사람들이 필요하다.</p>
+<div>
+<p>비슷한 시기에 저는 취업준비 청년의 정신건강을 주제로 정책 제안 포럼에 참가해, 문제의 배경과 현행 정책의 한계를 발표했습니다. 조사해 보니 지원 정책은 이미 있었습니다. 그러나 상담과 구직 지원이 따로 운영되어, 취업난으로 힘든 청년에게 충분히 닿지 못하고 있었습니다.<br>건강은 개인의 의지만이 아니라 제도에도 달려 있었습니다.</p>
+<p>2026년 3월에는 U21 Global Citizens에서 여러 나라의 학생들과 토론했습니다. 그전까지 저는 리더라면 정답을 내놓아야 한다고 생각했습니다. 그런데 서로의 부족함을 인정하고 강점을 이을 때 더 좋은 답이 나왔습니다.</p>
+</div>
+<aside class="data wide"><h3>쿠카이브 활동 데이터</h3>
+<figure><a href="data/u21.png" target="_blank" rel="noopener"><img src="data/u21.png" alt="쿠카이브 교내비교과 이수내역: 2026학년도 1학기 U21 Global Citizens 수료"></a><figcaption>U21 Global Citizens 수료 기록입니다. 혼자 답을 내야 한다는 부담을 내려놓은 시점이기도 합니다.</figcaption></figure>
+</aside>
+<a class="next" href="#science">다음 이야기: 치료법이 없다면?</a>
+</div></section>
+
+<section id="s-science"><div class="wrap body full">
+<p class="learn">연구는 한 사람의 삶에 닿을 수 있다.</p>
+<div>
+<p>생명공학을 더 깊이 탐구하고 싶어 2026년 봄 생명과학 학술동아리 SPARK에 들어갔습니다. 첫 스터디의 주제는 척수 손상을 신경줄기세포로 치료하는 연구였습니다. 영어 논문은 한 쪽을 넘기기도 어려웠습니다. 그때 논문의 구조는 대부분 비슷하다는 교수님의 조언을 듣고, 구조부터 파악하며 읽기 시작했습니다. 모르는 용어는 참고문헌을 찾아 여백에 정리했습니다.</p>
+<p>5월에는 동아리에서 희귀의약품 제도를 발제했습니다. 개발을 장려하는 제도가 있는데도 희귀질환의 약 95%에는 미국 FDA가 승인한 치료제가 없었습니다.<sup>1</sup> 제도만으로는 채울 수 없는 자리였습니다.</p>
+<p>그 무렵 SK바이오팜 신약개발 세미나에서 연사께 한 이야기를 들었습니다. 낭포성 섬유증 치료제 칼리데코로 아들의 건강이 좋아진 어머니가, 그 약의 화학 구조를 자신의 발에 새겼다는 이야기였습니다.<sup>2</sup></p>
+<p class="goal">종이 위의 화학 구조가 누군가에게는 평생 몸에 간직하고 싶은 고마움이었습니다.</p>
+<p>마음이 울렸습니다. 그날 저는 "연구의 진짜 가치는 논문이 아닌 사람의 삶에 있다"는 것을 깨달았습니다.</p>
+<p>그날 이후 사람들의 건강을 지키고 싶다는 마음은 그대로였지만, 방법은 연구로 좁혀졌습니다.</p>
+<p class="src">1. 미국 NIH NCATS, <a href="https://ncats.nih.gov/sites/default/files/NCATS_RareDiseasesFactSheet.pdf">Rare Diseases Fact Sheet</a><br>2. <a href="https://chemjobber.blogspot.com/2013/11/a-reminder-of-one-of-reasons-that.html">Chemjobber(2013.11.6)</a>에 인용된 MIT Technology Review</p>
+</div>
+<aside class="data wide"><h3>쿠카이브 활동 데이터</h3>
+<figure><a href="data/bio.png" target="_blank" rel="noopener"><img src="data/bio.png" alt="쿠카이브 교내비교과 이수내역: 2025학년도 교우와 함께하는 직무특강(바이오) 수료"></a><figcaption>2026년 1월에 신청한 바이오 직무특강입니다. 제 쿠카이브 기록에 '바이오'가 처음 등장한 순간입니다.</figcaption></figure>
+</aside>
+<a class="next" href="#research">마지막 이야기: 나는 무엇을 할 것인가?</a>
+</div></section>
+
+<section id="s-research"><div class="wrap body">
+<div>
+<p class="goal">제 목표는 인류의 건강 증진에 기여하는 생명공학 연구자가 되는 것입니다.</p>
+<dl class="plan">
+<dt>졸업 전까지, 학부연구생으로</dt>
+<dd>여러 연구실에서 바이오 분야의 폭넓은 지식과 경험을 쌓는 한편, 장기 프로젝트에 참여해 질문을 세우고 검증하는 연구의 전 과정을 익히겠습니다.</dd>
+<dt>4학년 1학기, 교환학생으로</dt>
+<dd>국내에서 쌓은 연구 경험을 새로운 환경에서 확장하고, 다양한 문화와 학문적 배경을 가진 이들과 토론하며 한 가지 관점에 머무르지 않는 연구자로 성장하겠습니다.</dd>
+</dl>
+<p>피켓을 들던 저는 이제 연구실에서 답을 찾으려 합니다.</p>
+<p class="goal">언젠가 제 연구도 누군가에게 간직하고 싶은 것이 되기를 바랍니다.</p>
+</div>
+<figure class="photo"><img src="data/tattoo.png" width="738" height="1076" alt="발등에 새긴 칼리데코의 분자 구조와 Honor the Gift 문구"><figcaption>아들의 건강을 좋아지게 한 약, 칼리데코(성분명 ivacaftor)의 분자 구조를 발에 새긴 어머니의 타투입니다.<br>사진: MIT Technology Review, <a href="https://chemjobber.blogspot.com/2013/11/a-reminder-of-one-of-reasons-that.html">Chemjobber(2013.11.6)</a>에서 재인용</figcaption></figure>
+<aside class="data wide"><h3>쿠카이브 활동 데이터</h3>
+<figure><a href="data/competency.png" target="_blank" rel="noopener"><img src="data/competency.png" alt="쿠카이브 교과역량 그래프"></a><figcaption>이수 교과목으로 쌓은 교과역량 중 가장 높은 항목은 융합적 사고입니다. 보건과 환경을 함께 배우며 쌓은 이 힘을 생명공학 연구에서도 살리고 싶습니다.</figcaption></figure>
+</aside>
+<a class="next" href="#home">처음으로</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>신채영 · 제1회 Student Success Portfolio 공모전</span><button id="print" type="button">전체를 PDF로 저장</button></div></footer>
+
+<script>
+{
+const T={home:['건강을 지키는 방법을 찾아서','알리는 사람에서, 연구하는 사람으로'],tell:['알리면 바뀔까?','1. 알리다 · 2025년 봄~여름'],engage:['어떻게 해야 스스로 움직일까?','2. 참여를 끌어내다 · 2025년 가을'],system:['개인의 노력만으로 충분할까?','3. 구조를 보다 · 2025년 가을~2026년 봄'],science:['치료법이 없다면?','4. 원리를 파고들다 · 2026년 봄'],research:['나는 무엇을 할 것인가?','5. 연구자로 · 지금부터']};
+const ids=Object.keys(T),$=i=>document.getElementById(i);
+document.documentElement.classList.add('js');
+
+/* ivacaftor: 장마다 한 부분씩 이어진다. 결합은 [x1,y1,x2,y2,(이중결합일 때 안쪽 방향 cx,cy)] */
+const A=[0,0],B=[69.3,0],P=[242.4,-60];
+const parts=[
+ {b:[[0,-40,34.6,-20],[34.6,-20,34.6,20,...A],[34.6,20,0,40],[0,40,-34.6,20,...A],[-34.6,20,-34.6,-20],[-34.6,-20,0,-40,...A]]},
+ {b:[[34.6,-20,69.3,-40],[69.3,-40,103.9,-20],[103.9,-20,103.9,20,...B],[103.9,20,69.3,40],[69.3,40,34.6,20],[69.3,-40,69.3,-80,500,-60]],t:[[69.3,-82,'O'],[69.3,43,'NH']]},
+ {b:[[103.9,-20,138.6,-40],[138.6,-40,138.6,-80,500,-60],[138.6,-40,173.2,-20],[173.2,-20,207.8,-40]],t:[[138.6,-82,'O'],[173.2,-17,'NH']]},
+ {b:[[207.8,-40,207.8,-80,...P],[207.8,-80,242.4,-100],[242.4,-100,277,-80,...P],[277,-80,277,-40],[277,-40,242.4,-20,...P],[242.4,-20,207.8,-40],[242.4,-100,242.4,-140]],t:[[242.4,-142,'OH']]},
+ {b:[[242.4,-20,242.4,20],[242.4,20,242.4,60],[242.4,20,202.4,20],[242.4,20,282.4,20],[277,-80,311.6,-100],[311.6,-100,346.2,-120],[311.6,-100,291.6,-134.6],[311.6,-100,331.6,-65.4]]}];
+ids.forEach(i=>{if(i==='home')return;const h=document.createElement('h2');h.className='ph';h.textContent=T[i][1].split(' · ')[0]+': '+T[i][0];$('s-'+i).querySelector('.body').prepend(h)});
+const line=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+$('mol').innerHTML=parts.map(p=>'<g>'+p.b.map(([a,b,c,d,x,y])=>{
+ let s=line(a,b,c,d);
+ if(x!==undefined){let nx=-(d-b)/40,ny=(c-a)/40;if(nx*(x-(a+c)/2)+ny*(y-(b+d)/2)<0){nx=-nx;ny=-ny}
+  const k=.14,ux=(c-a)*k,uy=(d-b)*k;s+=line(a+ux+nx*7,b+uy+ny*7,c-ux+nx*7,d-uy+ny*7)}
+ return s}).join('')+(p.t||[]).map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="${t.length>1?15:12}"/><text x="${x}" y="${y}">${t}</text>`).join('')+'</g>').join('');
+
+function show(move){
+ let id=location.hash.slice(1);if(!T[id])id='home';
+ const n=ids.indexOf(id);
+ ids.forEach(i=>$('s-'+i).hidden=i!==id);
+ $('title').textContent=T[id][0];$('sub').textContent=T[id][1];
+ $('cap').textContent=n===0?'장을 넘길 때마다 하나의 화학 구조가 이어집니다.':n<5?'':'완성된 칼리데코(성분명 ivacaftor)의 화학 구조';
+ [...$('mol').children].forEach((g,i)=>{g.classList.toggle('on',i<n);g.classList.toggle('now',i===n-1&&n<5)});
+ document.querySelectorAll('nav a').forEach(a=>{const c=a.hash==='#'+id;c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(c){const w=a.parentNode;w.scrollLeft=a.offsetLeft-w.offsetLeft-40}});
+ if(move)scrollTo(0,0);
+}
+addEventListener('hashchange',()=>show(true));
+document.querySelectorAll('.data img').forEach(m=>{
+ const f=()=>{const d=document.createElement('div');d.className='slot';d.textContent='쿠카이브 이미지를 넣을 자리: '+m.getAttribute('src');m.replaceWith(d)};
+ m.complete&&!m.naturalWidth?f():m.addEventListener('error',f)});
+$('print').addEventListener('click',()=>print());
+show(false);
+}
+</script>
+</body>
+</html>
